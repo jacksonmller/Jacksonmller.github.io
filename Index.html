@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jackson Miller — Content Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --yellow: #f5c518;
+    --red: #e63329;
+    --gray: #1a1a1a;
+    --mid: #2e2e2e;
+    --text-muted: #888;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–black);
+color: var(–white);
+font-family: ‘DM Sans’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 80px 60px 60px;
+position: relative;
+border-bottom: 1px solid var(–mid);
+}
+
+.hero::before {
+content: ‘’;
+position: absolute;
+top: 0; right: 0;
+width: 40%;
+height: 100%;
+background: radial-gradient(ellipse at top right, rgba(245,197,24,0.08) 0%, transparent 70%);
+pointer-events: none;
+}
+
+.hero-tag {
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–yellow);
+margin-bottom: 28px;
+font-weight: 500;
+}
+
+.hero h1 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(72px, 10vw, 160px);
+line-height: 0.9;
+letter-spacing: 0.02em;
+color: var(–white);
+margin-bottom: 32px;
+}
+
+.hero h1 span {
+color: var(–yellow);
+}
+
+.hero-desc {
+max-width: 520px;
+font-size: 16px;
+line-height: 1.7;
+color: #aaa;
+margin-bottom: 48px;
+}
+
+.hero-stats {
+display: flex;
+gap: 48px;
+flex-wrap: wrap;
+}
+
+.stat-item {
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.stat-number {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 42px;
+color: var(–white);
+letter-spacing: 0.02em;
+}
+
+.stat-label {
+font-size: 11px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+padding: 80px 60px 48px;
+border-bottom: 1px solid var(–mid);
+}
+
+.section-header p {
+font-size: 11px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–yellow);
+margin-bottom: 12px;
+font-weight: 500;
+}
+
+.section-header h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(40px, 5vw, 72px);
+letter-spacing: 0.02em;
+line-height: 1;
+}
+
+/* ── CASE STUDIES ── */
+.case-studies {
+display: flex;
+flex-direction: column;
+}
+
+.case-study {
+display: grid;
+grid-template-columns: 1fr 1fr;
+border-bottom: 1px solid var(–mid);
+min-height: 500px;
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.case-study.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+.case-study:nth-child(even) {
+direction: rtl;
+}
+.case-study:nth-child(even) > * {
+direction: ltr;
+}
+
+.case-left {
+padding: 64px 60px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+border-right: 1px solid var(–mid);
+}
+
+.case-study:nth-child(even) .case-left {
+border-right: none;
+border-left: 1px solid var(–mid);
+}
+
+.case-number {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 120px;
+color: var(–mid);
+line-height: 1;
+letter-spacing: 0.02em;
+}
+
+.case-platform {
+display: inline-block;
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+font-weight: 600;
+padding: 5px 12px;
+border-radius: 2px;
+margin-bottom: 12px;
+}
+
+.platform-yt { background: var(–red); color: white; }
+.platform-tt { background: #010101; color: white; border: 1px solid #333; }
+
+.case-title {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(36px, 4vw, 56px);
+letter-spacing: 0.02em;
+line-height: 1;
+margin-bottom: 20px;
+}
+
+.case-handle {
+font-size: 13px;
+color: var(–yellow);
+letter-spacing: 0.05em;
+margin-bottom: 24px;
+font-weight: 500;
+}
+
+.case-desc {
+font-size: 15px;
+line-height: 1.75;
+color: #aaa;
+flex: 1;
+margin-bottom: 40px;
+}
+
+.case-metrics {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1px;
+background: var(–mid);
+border: 1px solid var(–mid);
+}
+
+.metric {
+background: var(–gray);
+padding: 20px 16px;
+display: flex;
+flex-direction: column;
+gap: 4px;
+}
+
+.metric-val {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+color: var(–white);
+letter-spacing: 0.02em;
+}
+
+.metric-key {
+font-size: 10px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+}
+
+/* RIGHT PANEL */
+.case-right {
+padding: 64px 60px;
+display: flex;
+flex-direction: column;
+gap: 40px;
+background: var(–gray);
+}
+
+.right-section h4 {
+font-size: 10px;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–yellow);
+font-weight: 600;
+margin-bottom: 16px;
+}
+
+.right-section p {
+font-size: 14px;
+line-height: 1.75;
+color: #999;
+}
+
+.skills-list {
+display: flex;
+flex-wrap: wrap;
+gap: 8px;
+}
+
+.skill-tag {
+font-size: 11px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+font-weight: 500;
+padding: 6px 14px;
+border: 1px solid var(–mid);
+color: var(–white);
+background: var(–black);
+}
+
+.insight-box {
+background: var(–black);
+border-left: 3px solid var(–yellow);
+padding: 20px 24px;
+}
+
+.insight-box p {
+font-size: 14px;
+line-height: 1.7;
+color: #bbb;
+font-style: italic;
+}
+
+/* ── ABOUT ── */
+.about {
+padding: 80px 60px;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+border-bottom: 1px solid var(–mid);
+}
+
+.about h2 {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: clamp(40px, 5vw, 64px);
+letter-spacing: 0.02em;
+line-height: 1;
+margin-bottom: 24px;
+}
+
+.about p {
+font-size: 15px;
+line-height: 1.8;
+color: #aaa;
+margin-bottom: 16px;
+}
+
+.about-skills {
+display: flex;
+flex-direction: column;
+gap: 16px;
+}
+
+.skill-row {
+display: flex;
+align-items: center;
+gap: 16px;
+}
+
+.skill-name {
+font-size: 12px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+font-weight: 500;
+width: 160px;
+flex-shrink: 0;
+color: var(–white);
+}
+
+.skill-bar {
+flex: 1;
+height: 2px;
+background: var(–mid);
+position: relative;
+overflow: hidden;
+}
+
+.skill-fill {
+position: absolute;
+top: 0; left: 0;
+height: 100%;
+background: var(–yellow);
+width: 0%;
+transition: width 1s ease 0.3s;
+}
+
+.skill-bar.loaded .skill-fill {
+width: var(–pct);
+}
+
+/* ── FOOTER ── */
+.footer {
+padding: 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 24px;
+}
+
+.footer-name {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 28px;
+letter-spacing: 0.05em;
+color: var(–yellow);
+}
+
+.footer-links {
+display: flex;
+gap: 24px;
+}
+
+.footer-links a {
+font-size: 12px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–text-muted);
+text-decoration: none;
+font-weight: 500;
+transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(–white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+.hero { padding: 80px 24px 48px; }
+.hero-stats { gap: 28px; }
+.section-header { padding: 60px 24px 36px; }
+.case-study { grid-template-columns: 1fr; }
+.case-study:nth-child(even) { direction: ltr; }
+.case-left { padding: 40px 24px; border-right: none; border-bottom: 1px solid var(–mid); }
+.case-study:nth-child(even) .case-left { border-left: none; border-bottom: 1px solid var(–mid); }
+.case-right { padding: 40px 24px; }
+.case-metrics { grid-template-columns: repeat(3, 1fr); }
+.about { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+.footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+  <p class="hero-tag">Content Marketing Portfolio</p>
+  <h1>Jackson<br><span>Miller</span></h1>
+  <p class="hero-desc">
+    I build audiences from scratch. Over three channels across YouTube and TikTok,
+    I've run independent experiments in short-form growth, long-form positioning,
+    and raw personality-driven content — learning what actually moves the algorithm.
+  </p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number">3</span>
+      <span class="stat-label">Channels Built</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">24K+</span>
+      <span class="stat-label">Total Followers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">3 Yrs</span>
+      <span class="stat-label">Creating Content</span>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES HEADER -->
+
+<div class="section-header">
+  <p>Case Studies</p>
+  <h2>Three Channels.<br>Three Experiments.</h2>
+</div>
+
+<!-- CASE STUDIES -->
+
+<div class="case-studies">
+
+  <!-- CHANNEL 1 -->
+
+  <div class="case-study">
+    <div class="case-left">
+      <div class="case-number">01</div>
+      <div>
+        <span class="case-platform platform-yt">YouTube</span>
+        <h3 class="case-title">The All-Around Skill Builder</h3>
+        <p class="case-handle">@ilyjacksn</p>
+        <p class="case-desc">
+          Gaming is one of the most saturated niches on YouTube. Rather than competing on volume,
+          I focused on deliberate skill development — treating each video as a controlled experiment
+          in a different production element: thumbnail design, scriptwriting, pacing, and niche positioning.
+          This channel became my creative R&D lab over two-plus years.
+        </p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">2+ Yrs</span>
+            <span class="metric-key">Runtime</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">High</span>
+            <span class="metric-key">Skill Depth</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">4</span>
+            <span class="metric-key">Core Skills Built</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="case-right">
+      <div class="right-section">
+        <h4>The Hypothesis</h4>
+        <p>In a hyper-competitive niche, differentiation through positioning and production quality matters more than upload frequency.</p>
+      </div>
+      <div class="right-section">
+        <h4>What I Tested</h4>
+        <p>Iterated on thumbnail formulas (high contrast, expressive face, bold text), experimented with different scripting structures, and tested content angles to find what resonated with an algorithm-resistant niche.</p>
+      </div>
+      <div class="right-section">
+        <h4>Skills Developed</h4>
+        <div class="skills-list">
+          <span class="skill-tag">Thumbnail Design</span>
+          <span class="skill-tag">Scriptwriting</span>
+          <span class="skill-tag">Video Pacing</span>
+          <span class="skill-tag">Niche Positioning</span>
+          <span class="skill-tag">Photoshop</span>
+          <span class="skill-tag">YouTube Studio</span>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p>"Gaming taught me that production quality and positioning can punch above your weight class — the skills I built here transferred directly to every channel after."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANNEL 2 -->
+
+  <div class="case-study">
+    <div class="case-left">
+      <div class="case-number">02</div>
+      <div>
+        <span class="case-platform platform-yt">YouTube Shorts</span>
+        <h3 class="case-title">Short-Form Growth at Scale</h3>
+        <p class="case-handle">@speedruneverything</p>
+        <p class="case-desc">
+          Can consistent, high-volume short-form content build an audience fast?
+          I tested this by speedrunning everyday tasks — one to two Shorts per day —
+          to see how posting frequency and niche clarity affected algorithmic reach.
+          The result: 13,000 subscribers in six months with zero paid promotion.
+        </p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">13K</span>
+            <span class="metric-key">Subscribers</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">6 Mo</span>
+            <span class="metric-key">To Get There</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">1–2/day</span>
+            <span class="metric-key">Upload Rate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="case-right">
+      <div class="right-section">
+        <h4>The Hypothesis</h4>
+        <p>A tightly defined repeatable format posted at high frequency can compound algorithmic distribution on YouTube Shorts.</p>
+      </div>
+      <div class="right-section">
+        <h4>What I Tested</h4>
+        <p>Maintained a strict content calendar of 1–2 Shorts daily with a consistent format: speedrun a recognizable everyday task, keep it punchy. Measured how niche specificity and cadence impacted subscriber growth rate.</p>
+      </div>
+      <div class="right-section">
+        <h4>Skills Developed</h4>
+        <div class="skills-list">
+          <span class="skill-tag">Content Calendars</span>
+          <span class="skill-tag">Short-Form Strategy</span>
+          <span class="skill-tag">Rapid Production</span>
+          <span class="skill-tag">Format Design</span>
+          <span class="skill-tag">Algorithm Analysis</span>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p>"Consistency + niche clarity outperformed production value every time. 13K in 6 months proved that a simple repeatable format compounds faster than polished one-offs."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHANNEL 3 -->
+
+  <div class="case-study">
+    <div class="case-left">
+      <div class="case-number">03</div>
+      <div>
+        <span class="case-platform platform-tt">TikTok</span>
+        <h3 class="case-title">Personality as Product</h3>
+        <p class="case-handle">@jacksonmiller429</p>
+        <p class="case-desc">
+          Can raw personality — with minimal editing — drive audience growth?
+          I stripped away production polish intentionally to test whether authentic,
+          unfiltered content could build a following on TikTok. The answer was fast:
+          11,000 followers within the first month, no edits required.
+        </p>
+        <div class="case-metrics">
+          <div class="metric">
+            <span class="metric-val">11K</span>
+            <span class="metric-key">Followers</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">1 Mo</span>
+            <span class="metric-key">To Get There</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">Low</span>
+            <span class="metric-key">Edit Overhead</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="case-right">
+      <div class="right-section">
+        <h4>The Hypothesis</h4>
+        <p>On TikTok, authentic personality and relatability can outperform heavy production — the platform rewards genuine presence over polish.</p>
+      </div>
+      <div class="right-section">
+        <h4>What I Tested</h4>
+        <p>Posted with intentionally minimal editing to isolate the variable of on-camera personality. Tracked whether raw content could reach new audiences through TikTok's For You Page without algorithmic boosts from high-production signals.</p>
+      </div>
+      <div class="right-section">
+        <h4>Skills Developed</h4>
+        <div class="skills-list">
+          <span class="skill-tag">On-Camera Presence</span>
+          <span class="skill-tag">Platform Strategy</span>
+          <span class="skill-tag">Audience Psychology</span>
+          <span class="skill-tag">A/B Thinking</span>
+          <span class="skill-tag">Hook Writing</span>
+        </div>
+      </div>
+      <div class="insight-box">
+        <p>"Stripping away every production crutch forced me to understand what actually makes people stop scrolling — and it turns out authenticity is a competitive advantage, not a compromise."</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section class="about">
+  <div>
+    <h2>What I<br>Bring to<br>a Team</h2>
+    <p>
+      Three years of building real audiences taught me more about content marketing
+      than any course could. I understand how algorithms decide what to distribute,
+      how thumbnails and titles affect click-through rate, and how to build a niche
+      identity that compounds over time.
+    </p>
+    <p>
+      I don't just make content — I treat every upload as a data point.
+      I form a hypothesis, test it, read the analytics, and iterate.
+      That mindset translates directly to marketing strategy, campaign management,
+      and brand content work.
+    </p>
+  </div>
+  <div class="about-skills">
+    <div class="skill-row">
+      <span class="skill-name">Content Strategy</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 95%"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Thumbnail / Design</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 90%"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">SEO & Metadata</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 88%"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Analytics</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 85%"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Scriptwriting</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 80%"></div></div>
+    </div>
+    <div class="skill-row">
+      <span class="skill-name">Short-Form Video</span>
+      <div class="skill-bar"><div class="skill-fill" style="--pct: 92%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <span class="footer-name">Jackson Miller</span>
+  <div class="footer-links">
+    <a href="https://youtube.com/@ilyjacksn" target="_blank">YouTube</a>
+    <a href="https://tiktok.com/@jacksonmiller429" target="_blank">TikTok</a>
+  </div>
+</footer>
+
+<script>
+  // Intersection observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Trigger skill bars
+        entry.target.querySelectorAll('.skill-bar').forEach(bar => bar.classList.add('loaded'));
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.case-study').forEach(el => observer.observe(el));
+
+  // Trigger about section skill bars
+  const aboutObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('.about .skill-bar').forEach(bar => bar.classList.add('loaded'));
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const about = document.querySelector('.about');
+  if (about) aboutObserver.observe(about);
+</script>
+
+</body>
+</html>
